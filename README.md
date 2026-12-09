@@ -52,8 +52,8 @@ Ranges shorter than 3 years show a note in place of these plots.
 | File | Purpose |
 |---|---|
 | `app.py` | The Streamlit app |
-| `requirements.txt` | Python packages the app needs |
-| `IseeDEADpeople.csv` | The dataset (must stay next to `app.py` with this exact name) |
+| `requirements.txt` | Python packages |
+| `IseeDEADpeople.csv` | The dataset |
 
 The app goes to sleep after a period with no visitors. The next visitor clicks a button to wake it up, which takes about 30 seconds.
 
