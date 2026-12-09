@@ -4,7 +4,7 @@ An interactive dashboard for exploring age-adjusted death rates across US states
 
 Built with [Streamlit](https://streamlit.io) for a data science class project.
 
-**Live app:** _add your Streamlit Cloud link here_
+**Live app:** https://us-cause-of-death-dashboard.streamlit.app
 
 ## Features
 
