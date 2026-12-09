@@ -96,7 +96,7 @@ def compute_dashboard_metrics(selected_state, chosen_causes, start_yr, end_yr):
             cdist(scaled, scaled.loc[[selected_state]], metric='euclidean').flatten(),
             index=scaled.index).sort_values()
         closest = distances[distances.index != selected_state].head(3)
-        closest_list = [f"{s} (Avg Rate: {metrics_df.loc[s, 'avg']:.1f}, d={d:.2f})"
+        closest_list = [f"{s} (Avg Rate: {metrics_df.loc[s, 'avg']:.1f}, {100/(1 + d):.1f}% similar)"
                         for s, d in closest.items()]
         report_records.append({
             'Cause': cause,
@@ -233,7 +233,7 @@ for idx, cause in enumerate(chosen_causes):
         x = [y - m_start for y in cohort_traj['Year']]
         last_yr = int(cohort_traj['Year'].max())
         ax.plot(x, cohort_traj[cause].values, marker='s', linestyle='--', color=colors[m_idx],
-                linewidth=1.5, alpha=0.85, label=f"{state_part} ({m_start}-{last_yr}): d={dist:.2f}")
+                linewidth=1.5, alpha=0.85, label=f"{state_part} ({m_start}-{last_yr}): {100/(1 + dist):.1f}% similar")
 
     if top_5_matches.empty:
         ax.text(0.5, 0.02, "No match data for this cause", transform=ax.transAxes,
